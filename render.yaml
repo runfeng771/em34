@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: email-management-system
+    env: node
+    buildCommand: "npm install && npm run build"
+    startCommand: "npm start"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:./dev.db
+    disk:
+      name: data
+      mountPath: /opt/render/project/src
+      sizeGB: 1
+    healthCheck:
+      path: /api/health
+      initialDelaySeconds: 30
+      periodSeconds: 60
+      timeoutSeconds: 10
+      successThreshold: 1
+      failureThreshold: 5
